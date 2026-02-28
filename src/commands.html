@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <!-- Office.js must load before the command scripts -->
+    <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1.1/hosted/office.js"></script>
+    <!-- Config (must come before commands.js) -->
+    <script type="text/javascript" src="config.js"></script>
+    <!-- Command handlers — registers reportPhishing / reportSpam / reportLegitimate -->
+    <script type="text/javascript" src="commands.js"></script>
+</head>
+
+<body>
+    <!-- This page is invisible. It is loaded by Outlook as the FunctionFile. -->
+</body>
+
+</html>

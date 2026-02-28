@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ADGSentinel — Confirm</title>
+    <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1.1/hosted/office.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .card {
+            max-width: 360px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #cc0000;
+            margin-bottom: 12px;
+        }
+
+        .message {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 8px 28px;
+            font-size: 14px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-yes {
+            background: #cc0000;
+            color: #fff;
+        }
+
+        .btn-yes:hover {
+            background: #aa0000;
+        }
+
+        .btn-no {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-no:hover {
+            background: #c8c8c8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="logo">🛡️</div>
+        <div class="title">ADGSentinel Reporter</div>
+        <div class="message" id="msgText">Are you sure?</div>
+        <div class="buttons">
+            <button id="btn-yes" class="btn-yes">Yes, Report</button>
+            <button id="btn-no" class="btn-no">No, Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        // Read the message from the URL query string
+        var params = new URLSearchParams(window.location.search);
+        var msg = params.get('msg');
+        if (msg) document.getElementById('msgText').textContent = msg;
+
+        function sendMessage(result) {
+            // messageParent requires Office.context.ui to be ready.
+            // Guard in case the dialog was opened outside of Outlook.
+            if (typeof Office !== 'undefined' && Office.context && Office.context.ui && typeof Office.context.ui.messageParent === 'function') {
+                Office.context.ui.messageParent(result);
+            } else {
+                // Fallback: close the window (parent already has a DialogEventReceived handler)
+                window.close();
+            }
+        }
+
+        function wireButtons() {
+            document.getElementById('btn-yes').onclick = function () { sendMessage('confirmed'); };
+            document.getElementById('btn-no').onclick = function () { sendMessage('cancelled'); };
+        }
+
+        // Wire buttons after Office.js initialises when running inside an Office host,
+        // or immediately via DOMContentLoaded when loaded in a plain browser.
+        if (typeof Office !== 'undefined') {
+            Office.onReady(function (info) {
+                if (info.host) {
+                    // Running inside a real Office client
+                    wireButtons();
+                } else {
+                    // Office.js loaded but no host detected (e.g. browser preview)
+                    wireButtons();
+                }
+            }).catch(function () {
+                wireButtons();
+            });
+        } else {
+            document.addEventListener('DOMContentLoaded', wireButtons);
+        }
+    </script>
+</body>
+
+</html>

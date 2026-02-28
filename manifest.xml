@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ADGSentinel Reporter - Outlook Web Add-in manifest
+     Compatible with: Outlook Web, Outlook Desktop (Modern), Outlook Mac
+-->
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xsi:type="MailApp">
+
+  <Id>72ffff6f-add4-49d8-9217-20984291185c</Id>
+  <Version>1.0.0.1</Version>
+  <ProviderName>ADG</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="ADGSentinel Phishing Reporter."/>
+  <Description DefaultValue="Report phishing, spam and legitimate emails to the InfoSec team.."/>
+  <IconUrl DefaultValue="https://placehold.co/32x32/cc0000/ffffff.png"/>
+  <HighResolutionIconUrl DefaultValue="https://placehold.co/64x64/cc0000/ffffff.png"/>
+  <SupportUrl DefaultValue="https://saskatoonapi.adgstaging.in/"/>
+
+  <AppDomains>
+    <AppDomain>https://saskatoonapi.adgstaging.in</AppDomain>
+  </AppDomains>
+
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+
+  <!-- Minimum requirement for basic read-mode -->
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.3"/>
+    </Sets>
+  </Requirements>
+
+  <!-- Required for base MailApp element -->
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://saskatoonapi.adgstaging.in/src/taskpane.html"/>
+        <RequestedHeight>250</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+
+  <Permissions>ReadWriteMailbox</Permissions>
+
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read"/>
+  </Rule>
+
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+
+  <!-- VersionOverrides V1.0 — defines the ribbon commands -->
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+
+    <Requirements>
+      <bt:Sets>
+        <bt:Set Name="Mailbox" MinVersion="1.3"/>
+      </bt:Sets>
+    </Requirements>
+
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+
+          <!-- FunctionFile: HTML page that loads the command handlers (commands.js) -->
+          <FunctionFile resid="Commands.Url"/>
+
+          <!-- MessageReadCommandSurface: adds controls to the read-message ribbon -->
+          <ExtensionPoint xsi:type="MessageReadCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="ADGSentinelGroup">
+                <Label resid="GroupLabel"/>
+
+                <!-- ADGSentinel Report dropdown menu -->
+                <Control xsi:type="Menu" id="ADGSentinelMenu">
+                  <Label resid="MenuLabel"/>
+                  <Supertip>
+                    <Title resid="MenuLabel"/>
+                    <Description resid="MenuDescription"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16"/>
+                    <bt:Image size="32" resid="Icon.32x32"/>
+                    <bt:Image size="80" resid="Icon.80x80"/>
+                  </Icon>
+
+                  <Items>
+                    <!-- Report Phishing -->
+                    <Item id="reportPhishingItem">
+                      <Label resid="ReportPhishingLabel"/>
+                      <Supertip>
+                        <Title resid="ReportPhishingLabel"/>
+                        <Description resid="ReportPhishingDesc"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Icon.16x16"/>
+                        <bt:Image size="32" resid="Icon.32x32"/>
+                        <bt:Image size="80" resid="Icon.80x80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>reportPhishing</FunctionName>
+                      </Action>
+                    </Item>
+
+                    <!-- Report Spam -->
+                    <Item id="reportSpamItem">
+                      <Label resid="ReportSpamLabel"/>
+                      <Supertip>
+                        <Title resid="ReportSpamLabel"/>
+                        <Description resid="ReportSpamDesc"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Icon.16x16"/>
+                        <bt:Image size="32" resid="Icon.32x32"/>
+                        <bt:Image size="80" resid="Icon.80x80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>reportSpam</FunctionName>
+                      </Action>
+                    </Item>
+
+                    <!-- Report Legitimate -->
+                    <Item id="reportLegitimateItem">
+                      <Label resid="ReportLegitimateLabel"/>
+                      <Supertip>
+                        <Title resid="ReportLegitimateLabel"/>
+                        <Description resid="ReportLegitimateDesc"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Icon.16x16"/>
+                        <bt:Image size="32" resid="Icon.32x32"/>
+                        <bt:Image size="80" resid="Icon.80x80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>reportLegitimate</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <Resources>
+      <bt:Images>
+        <!-- Replace with hosted icon URLs for production -->
+        <bt:Image id="Icon.16x16" DefaultValue="https://placehold.co/16x16/cc0000/ffffff.png"/>
+        <bt:Image id="Icon.32x32" DefaultValue="https://placehold.co/32x32/cc0000/ffffff.png"/>
+        <bt:Image id="Icon.80x80" DefaultValue="https://placehold.co/80x80/cc0000/ffffff.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <!-- FunctionFile: blank HTML page that loads commands.js -->
+        <bt:Url id="Commands.Url" DefaultValue="https://saskatoonapi.adgstaging.in/src/commands.html"/>
+        <!-- Taskpane fallback -->
+        <bt:Url id="Taskpane.Url" DefaultValue="https://saskatoonapi.adgstaging.in/src/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GroupLabel"            DefaultValue="ADGSentinel"/>
+        <bt:String id="MenuLabel"             DefaultValue="ADGSentinel Phishing Report."/>
+        <bt:String id="ReportPhishingLabel"   DefaultValue="Report Phishing"/>
+        <bt:String id="ReportSpamLabel"       DefaultValue="Report Spam"/>
+        <bt:String id="ReportLegitimateLabel" DefaultValue="Report Legitimate"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="MenuDescription"       DefaultValue="Report this message to the InfoSec team"/>
+        <bt:String id="ReportPhishingDesc"    DefaultValue="Report this message as a potential phishing attempt"/>
+        <bt:String id="ReportSpamDesc"        DefaultValue="Report this message as spam / junk mail"/>
+        <bt:String id="ReportLegitimateDesc"  DefaultValue="Report this message as a legitimate (safe) email"/>
+      </bt:LongStrings>
+    </Resources>
+
+  </VersionOverrides>
+</OfficeApp>
